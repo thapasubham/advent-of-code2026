@@ -1,11 +1,11 @@
 package main
 
 import (
+	"adventofcode/pkg/fileutil"
 	"cmp"
 	"fmt"
 	"log"
 	"maps"
-	"os"
 	"slices"
 	"strconv"
 	"strings"
@@ -13,13 +13,11 @@ import (
 
 func main() {
 	dataCount := make(map[int]int)
-	file, err := os.ReadFile("input")
+	datas, err := readLines("input")
 	if err != nil {
 		log.Fatal("Failed to open file", err)
 	}
 
-	file_data := string(file)
-	datas := strings.Split(file_data, "\n")
 	for _, value := range datas {
 		if value == "" {
 			break
@@ -37,4 +35,16 @@ func main() {
 
 	fmt.Println(byFrequency[0] * byFrequency[1] * byFrequency[2])
 
+}
+
+func readLines(path string) ([]string, error) {
+	data, err := fileutil.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	lines := strings.Split(data, "\n")
+	if len(lines) > 0 && lines[len(lines)-1] == "" {
+		lines = lines[:len(lines)-1]
+	}
+	return lines, nil
 }
